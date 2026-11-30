@@ -1,38 +1,67 @@
 #![forbid(unsafe_code)]
 //! SigmaOS Chromium integration: browser profile and policy management.
-use thiserror::Error;
 use serde::{Deserialize, Serialize};
+use thiserror::Error;
 
 #[derive(Debug, Error)]
 pub enum ChromiumError {
-    #[error("profile not found: {0}")] ProfileNotFound(String),
-    #[error("invalid policy: {0}")] InvalidPolicy(String),
-    #[error("duplicate profile: {0}")] DuplicateProfile(String),
+    #[error("profile not found: {0}")]
+    ProfileNotFound(String),
+    #[error("invalid policy: {0}")]
+    InvalidPolicy(String),
+    #[error("duplicate profile: {0}")]
+    DuplicateProfile(String),
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ChromiumProfile {
-    pub name: String, pub path: String, pub is_default: bool, pub extensions: Vec<String>,
+    pub name: String,
+    pub path: String,
+    pub is_default: bool,
+    pub extensions: Vec<String>,
 }
 impl ChromiumProfile {
     pub fn new(name: &str, path: &str) -> Self {
-        Self { name: name.into(), path: path.into(), is_default: false, extensions: vec![] }
+        Self {
+            name: name.into(),
+            path: path.into(),
+            is_default: false,
+            extensions: vec![],
+        }
     }
-    pub fn add_extension(&mut self, id: &str) { self.extensions.push(id.into()); }
+    pub fn add_extension(&mut self, id: &str) {
+        self.extensions.push(id.into());
+    }
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct ChromiumPolicy { pub key: String, pub value: String }
+pub struct ChromiumPolicy {
+    pub key: String,
+    pub value: String,
+}
 impl ChromiumPolicy {
     pub fn new(key: &str, value: &str) -> Result<Self, ChromiumError> {
-        if key.is_empty() { return Err(ChromiumError::InvalidPolicy("key cannot be empty".into())); }
-        Ok(Self { key: key.into(), value: value.into() })
+        if key.is_empty() {
+            return Err(ChromiumError::InvalidPolicy("key cannot be empty".into()));
+        }
+        Ok(Self {
+            key: key.into(),
+            value: value.into(),
+        })
     }
 }
 
-pub struct ChromiumManager { profiles: Vec<ChromiumProfile>, policies: Vec<ChromiumPolicy> }
+pub struct ChromiumManager {
+    profiles: Vec<ChromiumProfile>,
+    policies: Vec<ChromiumPolicy>,
+}
 impl ChromiumManager {
-    pub fn new() -> Self { Self { profiles: vec![], policies: vec![] } }
+    pub fn new() -> Self {
+        Self {
+            profiles: vec![],
+            policies: vec![],
+        }
+    }
     pub fn add_profile(&mut self, p: ChromiumProfile) -> Result<(), ChromiumError> {
         if self.profiles.iter().any(|x| x.name == p.name) {
             return Err(ChromiumError::DuplicateProfile(p.name));
@@ -41,12 +70,23 @@ impl ChromiumManager {
         Ok(())
     }
     pub fn get_profile(&self, name: &str) -> Result<&ChromiumProfile, ChromiumError> {
-        self.profiles.iter().find(|p| p.name == name).ok_or_else(|| ChromiumError::ProfileNotFound(name.into()))
+        self.profiles
+            .iter()
+            .find(|p| p.name == name)
+            .ok_or_else(|| ChromiumError::ProfileNotFound(name.into()))
     }
-    pub fn add_policy(&mut self, p: ChromiumPolicy) { self.policies.push(p); }
-    pub fn list_profiles(&self) -> &[ChromiumProfile] { &self.profiles }
+    pub fn add_policy(&mut self, p: ChromiumPolicy) {
+        self.policies.push(p);
+    }
+    pub fn list_profiles(&self) -> &[ChromiumProfile] {
+        &self.profiles
+    }
 }
-impl Default for ChromiumManager { fn default() -> Self { Self::new() } }
+impl Default for ChromiumManager {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 
 #[cfg(test)]
 mod tests {
@@ -67,7 +107,8 @@ mod tests {
     fn test_duplicate_profile_aaa() {
         // Arrange
         let mut mgr = ChromiumManager::new();
-        mgr.add_profile(ChromiumProfile::new("default", "/config/default")).unwrap();
+        mgr.add_profile(ChromiumProfile::new("default", "/config/default"))
+            .unwrap();
         // Act
         let result = mgr.add_profile(ChromiumProfile::new("default", "/config/default2"));
         // Assert
@@ -107,8 +148,10 @@ mod tests {
     fn test_list_profiles() {
         // Arrange
         let mut mgr = ChromiumManager::new();
-        mgr.add_profile(ChromiumProfile::new("profile1", "/config/1")).unwrap();
-        mgr.add_profile(ChromiumProfile::new("profile2", "/config/2")).unwrap();
+        mgr.add_profile(ChromiumProfile::new("profile1", "/config/1"))
+            .unwrap();
+        mgr.add_profile(ChromiumProfile::new("profile2", "/config/2"))
+            .unwrap();
         // Act
         let profiles = mgr.list_profiles();
         // Assert
