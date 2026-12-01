@@ -5,7 +5,7 @@ set -euo pipefail
 # This version uses a simpler zellij invocation
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-SESSION_NAME="omarchy-nightly"
+SESSION_NAME="sigmaos-nightly"
 LOG_FILE="$SCRIPT_DIR/nightly_build.log"
 
 echo "[$(date '+%Y-%m-%d %H:%M:%S')] Starting nightly build check..." | tee -a "$LOG_FILE"
@@ -35,12 +35,12 @@ echo "Creating zellij session '$SESSION_NAME'..." | tee -a "$LOG_FILE"
     export ZELLIJ_SESSION_NAME="$SESSION_NAME"
     zellij attach "$SESSION_NAME" --create -- bash -c "
         echo '========================================'
-        echo 'Omarchy Chromium Nightly Build'
+        echo 'SigmaOS Chromium Nightly Build'
         echo 'Started at: \$(date +\"%Y-%m-%d %H:%M:%S\")'
         echo '========================================'
         echo ''
         
-        cd /home/arch/omarchy-chromium
+        cd /home/arch/sigmaos-chromium
         
         # Run the smart update
         ./smart_update.sh

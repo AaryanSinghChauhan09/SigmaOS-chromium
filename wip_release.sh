@@ -1,13 +1,13 @@
 #!/bin/bash
 set -euo pipefail
 
-# WIP Release Script for Omarchy Chromium
+# WIP Release Script for SigmaOS Chromium
 # Builds from current patched source without resetting
 
 # Configuration
 CURRENT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-CHROMIUM_SRC="$HOME/omarchy-chromium-src/src"
-GITHUB_REPO="omacom-io/omarchy-chromium"
+CHROMIUM_SRC="$HOME/sigmaos-chromium-src/src"
+GITHUB_REPO="omacom-io/sigmaos-chromium"
 
 # Build environment
 export PATH=~/depot_tools/:$PATH
@@ -27,7 +27,7 @@ step() { echo -e "${BLUE}[STEP]${NC} $*"; }
 
 usage() {
     cat << EOF
-WIP Release Script for Omarchy Chromium
+WIP Release Script for SigmaOS Chromium
 
 Usage:
   $(basename "$0") [options] [suffix]
@@ -48,7 +48,7 @@ Examples:
 
 Workflow:
   1. $(basename "$0") --prepare [--tag=VERSION]   # Reset and apply patches
-  2. # Make manual changes to ~/omarchy-chromium-src/src
+  2. # Make manual changes to ~/sigmaos-chromium-src/src
   3. $(basename "$0") my-feature                  # Build and release WIP
 
 See WIP_WORKFLOW.md for detailed documentation.
@@ -180,8 +180,8 @@ do_prepare() {
     cd "$CURRENT_DIR"
 
     local patches=(
-        "001-omarchy-theme-switcher.patch"
-        "002-omarchy-policy-reload.patch"
+        "001-sigmaos-theme-switcher.patch"
+        "002-sigmaos-policy-reload.patch"
         "003-policy-theme-fixes.patch"
         # Note: 004-policy-theme-accent.patch removed - upstreamed in Chromium 144
     )
@@ -194,7 +194,7 @@ do_prepare() {
             else
                 cd "$CHROMIUM_SRC"
                 # Handle patch 002 which has git format-patch header
-                if [[ "$patch" == "002-omarchy-policy-reload.patch" ]]; then
+                if [[ "$patch" == "002-sigmaos-policy-reload.patch" ]]; then
                     tail -n +11 "$CURRENT_DIR/$patch" | git apply || {
                         warn "Failed to apply $patch (may already be applied)"
                     }
@@ -329,7 +329,7 @@ do_release() {
         PACKAGE_SIZE="~120M (estimated)"
     fi
 
-    local RELEASE_TITLE="WIP: Omarchy Chromium ${WIP_VERSION}"
+    local RELEASE_TITLE="WIP: SigmaOS Chromium ${WIP_VERSION}"
     local RELEASE_NOTES="## WIP/Beta Release
 
 > **Warning**: This is a work-in-progress release for testing purposes only.
@@ -386,7 +386,7 @@ Please report issues at: https://github.com/${GITHUB_REPO}/issues
 
 # Main
 main() {
-    echo "=== Omarchy Chromium WIP Release ==="
+    echo "=== SigmaOS Chromium WIP Release ==="
     echo ""
 
     check_prereqs

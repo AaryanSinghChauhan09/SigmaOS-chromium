@@ -1,18 +1,18 @@
 # Maintainer: Helmut Januschka <helmut@januschka.com>
 # Maintainer: David Heinemeier Hansson <david@hey.com>
 
-pkgname=omarchy-chromium
+pkgname=sigmaos-chromium
 pkgver=145.0.7632.75
 pkgrel=4
 _launcher_ver=8
 _manual_clone=0
 _system_clang=1
 _use_chromium_src=1  # Use official chromium source checkout
-_chromium_upstream_src="$HOME/omarchy-chromium-src"  # Path to chromium checkout (change to your path)
+_chromium_upstream_src="$HOME/sigmaos-chromium-src"  # Path to chromium checkout (change to your path)
 _skip_build=${SKIP_BUILD:-0}  # Set to 1 to skip build (for packaging pre-built binaries)
-pkgdesc="A web browser built for speed, simplicity, and security, with patches for Omarchy"
+pkgdesc="A web browser built for speed, simplicity, and security, with patches for SigmaOS"
 arch=('x86_64')
-url="https://github.com/omacom-io/omarchy-chromium"
+url="https://github.com/omacom-io/sigmaos-chromium"
 license=('BSD-3-Clause')
 depends=('gtk3' 'nss' 'alsa-lib' 'xdg-utils' 'libxss' 'libcups' 'libgcrypt'
          'ttf-liberation' 'systemd' 'dbus' 'libpulse' 'pciutils' 'libva'
@@ -309,10 +309,10 @@ EOF
   patch -Np1 -i ../increase-fortify-level.patch
 
   # Add theme command-line switches support
-  patch -Np1 -i ../omarchy-theme-switcher.patch
+  patch -Np1 -i ../sigmaos-theme-switcher.patch
 
   # add patch for policy reloading
-  patch -Np1 -i ../omarchy-policy-reload.patch
+  patch -Np1 -i ../sigmaos-policy-reload.patch
 
 
   patch -Np1 -i ../widevine-arm64-support.patch

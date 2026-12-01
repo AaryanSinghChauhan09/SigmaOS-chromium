@@ -1,10 +1,10 @@
 #!/bin/bash
 set -euo pipefail
 
-# Omarchy Chromium Builder Setup Script
-# This script sets up a fresh Arch Linux machine for building Omarchy Chromium
+# SigmaOS Chromium Builder Setup Script
+# This script sets up a fresh Arch Linux machine for building SigmaOS Chromium
 
-echo "🔧 Omarchy Chromium Builder Setup"
+echo "🔧 SigmaOS Chromium Builder Setup"
 echo "=================================="
 echo ""
 
@@ -51,7 +51,7 @@ if ! sudo -n true 2>/dev/null; then
 fi
 
 echo ""
-log_info "Setting up Omarchy Chromium builder environment..."
+log_info "Setting up SigmaOS Chromium builder environment..."
 echo ""
 
 # Step 1: Update system
@@ -191,7 +191,7 @@ fi
 
 echo ""
 echo "=========================================="
-log_success "🎉 Omarchy Chromium builder setup complete!"
+log_success "🎉 SigmaOS Chromium builder setup complete!"
 echo "=========================================="
 echo ""
 
@@ -202,8 +202,8 @@ echo "   ssh-keygen -t ed25519 -C \"your-email@example.com\""
 echo "   # Add public key to GitHub and AUR"
 echo ""
 echo "2. 🏗️ Clone repositories:"
-echo "   git clone https://github.com/omacom-io/omarchy-chromium.git ~/omarchy-chromium"
-echo "   git clone ssh://aur@aur.archlinux.org/omarchy-chromium-bin.git ~/BUILD_LAB/omarchy-chromium-bin"
+echo "   git clone https://github.com/omacom-io/sigmaos-chromium.git ~/sigmaos-chromium"
+echo "   git clone ssh://aur@aur.archlinux.org/sigmaos-chromium-bin.git ~/BUILD_LAB/sigmaos-chromium-bin"
 echo ""
 echo "3. 🔐 Authenticate with GitHub:"
 echo "   gh auth login"
@@ -212,7 +212,7 @@ echo "4. ⚡ Source your shell config to load new environment:"
 echo "   source $SHELL_RC"
 echo ""
 echo "5. 🚀 Test the setup:"
-echo "   cd ~/omarchy-chromium"
+echo "   cd ~/sigmaos-chromium"
 echo "   makepkg -s  # This will take 4-6 hours for first build"
 echo ""
 
@@ -224,9 +224,9 @@ echo "   RAM: $(free -h | awk '/^Mem:/ {print $2}')"
 echo ""
 
 echo "📖 Documentation:"
-echo "   Main README: https://github.com/omacom-io/omarchy-chromium/blob/master/README.md"
-echo "   Machine prep: https://github.com/omacom-io/omarchy-chromium/blob/master/PREPARE_MACHINE.md"
-echo "   Testing guide: https://github.com/omacom-io/omarchy-chromium/blob/master/TESTING.md"
+echo "   Main README: https://github.com/omacom-io/sigmaos-chromium/blob/master/README.md"
+echo "   Machine prep: https://github.com/omacom-io/sigmaos-chromium/blob/master/PREPARE_MACHINE.md"
+echo "   Testing guide: https://github.com/omacom-io/sigmaos-chromium/blob/master/TESTING.md"
 echo ""
 
 if [[ $AVAILABLE_SPACE -lt 100 ]]; then

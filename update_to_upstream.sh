@@ -4,10 +4,10 @@ set -euo pipefail
 
 # Configuration
 CHROMIUM_DASH_URL="https://chromiumdash.appspot.com/fetch_releases?channel=Stable&platform=Linux&num=1"
-CHROMIUM_SRC_DIR="$HOME/omarchy-chromium-src"
+CHROMIUM_SRC_DIR="$HOME/sigmaos-chromium-src"
 CURRENT_DIR="$(pwd)"
 
-echo "=== Omarchy Chromium Upstream Update Script ==="
+echo "=== SigmaOS Chromium Upstream Update Script ==="
 
 # Step 1: Fetch latest version from Chromium Dashboard
 echo "1. Fetching latest version from Chromium Dashboard..."

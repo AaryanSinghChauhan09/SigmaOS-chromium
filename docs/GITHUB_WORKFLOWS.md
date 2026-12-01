@@ -70,7 +70,7 @@ For testing theme patches with clean Chromium source (manual trigger only).
 2. Select **"Test Theme Patch"**
 3. Click **"Run workflow"** dropdown
 4. Select branch (usually `master`)
-5. Optionally specify patch file (defaults to `omarchy-theme-switcher.patch`)
+5. Optionally specify patch file (defaults to `sigmaos-theme-switcher.patch`)
 6. Optionally enter reason for test
 7. Click green **"Run workflow"** button
 
@@ -138,7 +138,7 @@ git push origin quick-release-v1
 ## 🔍 Monitor Workflows
 
 ### View Workflow Status:
-1. Go to **Actions** tab on GitHub: `https://github.com/omacom-io/omarchy-chromium/actions`
+1. Go to **Actions** tab on GitHub: `https://github.com/omacom-io/sigmaos-chromium/actions`
 2. See all workflow runs (running, completed, failed)
 3. Click on any run to see detailed logs
 
@@ -156,13 +156,13 @@ git push origin quick-release-v1
 ### Troubleshooting:
 ```bash
 # Check runner status on your machine
-systemctl --user status actions.runner.omacom-io-omarchy-chromium.*
+systemctl --user status actions.runner.omacom-io-sigmaos-chromium.*
 
 # Restart runner if needed  
-systemctl --user restart actions.runner.omacom-io-omarchy-chromium.*
+systemctl --user restart actions.runner.omacom-io-sigmaos-chromium.*
 
 # View runner logs
-journalctl --user -u actions.runner.omacom-io-omarchy-chromium.* -f
+journalctl --user -u actions.runner.omacom-io-sigmaos-chromium.* -f
 ```
 
 ## 📝 Workflow Files

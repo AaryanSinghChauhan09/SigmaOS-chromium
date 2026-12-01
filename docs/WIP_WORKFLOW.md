@@ -9,7 +9,7 @@ This document describes how to create WIP (Work In Progress) builds for beta tes
 ./wip_release.sh --prepare
 
 # 2. Make your manual changes
-cd ~/omarchy-chromium-src/src
+cd ~/sigmaos-chromium-src/src
 # edit files...
 
 # 3. Build and release WIP
@@ -27,7 +27,7 @@ Resets the Chromium source to a clean state and applies all patches:
 ```
 
 This will:
-1. Reset `~/omarchy-chromium-src/src` to HEAD
+1. Reset `~/sigmaos-chromium-src/src` to HEAD
 2. Clean untracked files
 3. Checkout the version tag matching PKGBUILD's `pkgver`
 4. Apply patches 001-004 in order
@@ -78,7 +78,7 @@ Preview what would happen without making changes:
 ./wip_release.sh --prepare
 
 # 2. Make your changes
-cd ~/omarchy-chromium-src/src
+cd ~/sigmaos-chromium-src/src
 # Edit browser_widget.cc, theme_service.cc, etc.
 
 # 3. Build and release for testing
@@ -87,8 +87,8 @@ cd ~/omarchy-chromium-src/src
 # 4. Test it, get feedback...
 
 # 5. If it works, create a proper patch
-cd ~/omarchy-chromium-src/src
-git diff > ~/omarchy-chromium/005-my-new-feature.patch
+cd ~/sigmaos-chromium-src/src
+git diff > ~/sigmaos-chromium/005-my-new-feature.patch
 
 # 6. Add to PKGBUILD patch list for future builds
 ```
@@ -133,7 +133,7 @@ WIP releases are automatically:
 Example release:
 ```
 Tag: v143.0.7499.109-wip-theme-fix
-Title: WIP: Omarchy Chromium 143.0.7499.109-wip-theme-fix
+Title: WIP: SigmaOS Chromium 143.0.7499.109-wip-theme-fix
 
 Body includes:
 - Warning about beta status

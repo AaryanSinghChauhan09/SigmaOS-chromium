@@ -4,10 +4,10 @@ set -euo pipefail
 
 # Configuration
 CURRENT_DIR="$(pwd)"
-AUR_DIR="$HOME/BUILD_LAB/omarchy-chromium-bin"
-GITHUB_REPO="omacom-io/omarchy-chromium"
+AUR_DIR="$HOME/BUILD_LAB/sigmaos-chromium-bin"
+GITHUB_REPO="omacom-io/sigmaos-chromium"
 
-echo "=== Omarchy Chromium Automated Update & Release Script ==="
+echo "=== SigmaOS Chromium Automated Update & Release Script ==="
 
 # Check prerequisites
 command -v gh >/dev/null 2>&1 || { echo "Error: gh CLI not found. Install with: sudo pacman -S github-cli"; exit 1; }
@@ -21,8 +21,8 @@ fi
 
 if [[ ! -d "$AUR_DIR" ]]; then
     echo "Error: AUR directory not found at $AUR_DIR"
-    echo "Please clone omarchy-chromium-bin AUR package first:"
-    echo "git clone ssh://aur@aur.archlinux.org/omarchy-chromium-bin.git $AUR_DIR"
+    echo "Please clone sigmaos-chromium-bin AUR package first:"
+    echo "git clone ssh://aur@aur.archlinux.org/sigmaos-chromium-bin.git $AUR_DIR"
     exit 1
 fi
 
@@ -175,10 +175,10 @@ fi
 # Step 3: Create GitHub release (always runs)
 echo "3. Creating GitHub release..."
 RELEASE_TAG="v${FULL_VERSION}"
-RELEASE_TITLE="Omarchy Chromium ${FULL_VERSION}"
-RELEASE_NOTES="Automated release of Omarchy Chromium ${FULL_VERSION}
+RELEASE_TITLE="SigmaOS Chromium ${FULL_VERSION}"
+RELEASE_NOTES="Automated release of SigmaOS Chromium ${FULL_VERSION}
 
-Based on Chromium ${PKGVER} with Omarchy theme patches.
+Based on Chromium ${PKGVER} with SigmaOS theme patches.
 
 **Installation:**
 \`\`\`bash
@@ -194,7 +194,7 @@ sudo pacman -U ${PACKAGE_FILE_ARM64}
 
 **Changes:**
 - Updated to Chromium ${PKGVER}
-- Applied Omarchy theme patches
+- Applied SigmaOS theme patches
 - Built with bundled toolchain for maximum compatibility
 
 **Package Info:**
@@ -259,10 +259,10 @@ cd "$AUR_DIR"
 cat > PKGBUILD << EOF
 # Maintainer: Helmut Januschka <helmut@januschka.com>
 
-pkgname=omarchy-chromium-bin
+pkgname=sigmaos-chromium-bin
 pkgver=${PKGVER}
 pkgrel=${PKGREL}
-pkgdesc="A web browser built for speed, simplicity, and security, with patches for Omarchy (binary package)"
+pkgdesc="A web browser built for speed, simplicity, and security, with patches for SigmaOS (binary package)"
 arch=('x86_64' 'aarch64')
 url="https://www.chromium.org/Home"
 license=('BSD-3-Clause')
@@ -270,7 +270,7 @@ depends=('gtk3' 'nss' 'alsa-lib' 'xdg-utils' 'libxss' 'libcups' 'libgcrypt'
          'ttf-liberation' 'systemd' 'dbus' 'libpulse' 'pciutils' 'libva'
          'libffi' 'desktop-file-utils' 'hicolor-icon-theme')
 provides=('chromium')
-conflicts=('chromium' 'omarchy-chromium')
+conflicts=('chromium' 'sigmaos-chromium')
 
 # Architecture-specific sources
 source_x86_64=("${DOWNLOAD_URL_X86}")
@@ -313,8 +313,8 @@ echo ""
 echo "=== Update Complete! ==="
 echo "✓ Package built: $PACKAGE_FILE"
 echo "✓ GitHub release: https://github.com/${GITHUB_REPO}/releases/tag/${RELEASE_TAG}"
-echo "✓ AUR package updated: https://aur.archlinux.org/packages/omarchy-chromium-bin"
+echo "✓ AUR package updated: https://aur.archlinux.org/packages/sigmaos-chromium-bin"
 echo ""
 echo "Users can now install with:"
-echo "  yay -S omarchy-chromium-bin"
+echo "  yay -S sigmaos-chromium-bin"
 echo "or download directly from GitHub releases."

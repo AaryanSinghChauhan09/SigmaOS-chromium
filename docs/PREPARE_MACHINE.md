@@ -1,6 +1,6 @@
-# 🔧 Prepare Machine for Omarchy Chromium Development
+# 🔧 Prepare Machine for SigmaOS Chromium Development
 
-This guide will help you set up a fresh Arch Linux machine for building Omarchy Chromium.
+This guide will help you set up a fresh Arch Linux machine for building SigmaOS Chromium.
 
 ## 📋 Prerequisites
 
@@ -15,7 +15,7 @@ This guide will help you set up a fresh Arch Linux machine for building Omarchy 
 For a fully automated setup, run this single command:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/omacom-io/omarchy-chromium/master/scripts/setup-builder.sh | bash
+curl -fsSL https://raw.githubusercontent.com/omacom-io/sigmaos-chromium/master/scripts/setup-builder.sh | bash
 ```
 
 Or follow the manual steps below for full control.
@@ -161,15 +161,15 @@ gh auth login
 ```bash
 # Create the standard directory structure
 mkdir -p ~/BUILD_LAB
-mkdir -p ~/omarchy-chromium
-mkdir -p ~/omarchy-chromium-src
+mkdir -p ~/sigmaos-chromium
+mkdir -p ~/sigmaos-chromium-src
 
 # Clone the main repository
-git clone https://github.com/omacom-io/omarchy-chromium.git ~/omarchy-chromium
-cd ~/omarchy-chromium
+git clone https://github.com/omacom-io/sigmaos-chromium.git ~/sigmaos-chromium
+cd ~/sigmaos-chromium
 
 # Clone AUR package repository (requires AUR SSH access)
-git clone ssh://aur@aur.archlinux.org/omarchy-chromium-bin.git ~/BUILD_LAB/omarchy-chromium-bin
+git clone ssh://aur@aur.archlinux.org/sigmaos-chromium-bin.git ~/BUILD_LAB/sigmaos-chromium-bin
 ```
 
 ## ⚙️ System Configuration
@@ -230,7 +230,7 @@ source ~/.bashrc
 ### Test the Setup
 
 ```bash
-cd ~/omarchy-chromium
+cd ~/sigmaos-chromium
 
 # This should work without errors
 makepkg -s --noconfirm
@@ -254,7 +254,7 @@ makepkg -s --noconfirm
 gh release list
 
 # Test AUR access
-cd ~/BUILD_LAB/omarchy-chromium-bin
+cd ~/BUILD_LAB/sigmaos-chromium-bin
 git status
 ```
 
@@ -313,8 +313,8 @@ ssh -T git@github.com 2>&1 | grep -q "successfully authenticated" && echo "✅ G
 ssh aur@aur.archlinux.org 2>&1 | grep -q "interactive shell" && echo "✅ AUR SSH works"
 
 # Check directories
-[[ -d ~/omarchy-chromium ]] && echo "✅ Main repo cloned"
-[[ -d ~/BUILD_LAB/omarchy-chromium-bin ]] && echo "✅ AUR repo cloned"
+[[ -d ~/sigmaos-chromium ]] && echo "✅ Main repo cloned"
+[[ -d ~/BUILD_LAB/sigmaos-chromium-bin ]] && echo "✅ AUR repo cloned"
 
 # Check disk space
 df -h ~ | awk 'NR==2 {print "💾 Available space: " $4}'
@@ -324,7 +324,7 @@ df -h ~ | awk 'NR==2 {print "💾 Available space: " $4}'
 
 Once everything is set up:
 
-1. **Test build**: `cd ~/omarchy-chromium && makepkg -s`
+1. **Test build**: `cd ~/sigmaos-chromium && makepkg -s`
 2. **Set up automation**: Configure any needed cron jobs or GitHub Actions
 3. **Monitor resources**: Keep an eye on disk space and memory usage
 4. **Update regularly**: Run `./smart_update.sh` to stay current
@@ -337,7 +337,7 @@ Once everything is set up:
 ```bash
 # Check disk usage
 df -h
-du -sh ~/omarchy-chromium-src
+du -sh ~/sigmaos-chromium-src
 ```
 
 **SSH authentication fails:**
@@ -356,8 +356,8 @@ makepkg -s
 
 ### Getting Help
 
-- **Issues**: [GitHub Issues](https://github.com/omacom-io/omarchy-chromium/issues)
-- **AUR Comments**: [AUR Package Page](https://aur.archlinux.org/packages/omarchy-chromium-bin)
+- **Issues**: [GitHub Issues](https://github.com/omacom-io/sigmaos-chromium/issues)
+- **AUR Comments**: [AUR Package Page](https://aur.archlinux.org/packages/sigmaos-chromium-bin)
 - **Documentation**: [Main README](README.md)
 
 ---

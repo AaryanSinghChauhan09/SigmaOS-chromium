@@ -1,6 +1,6 @@
-# 🧪 Testing Omarchy Chromium
+# 🧪 Testing SigmaOS Chromium
 
-This document covers testing procedures for the Omarchy Chromium theme patches and build system.
+This document covers testing procedures for the SigmaOS Chromium theme patches and build system.
 
 ## 🎨 Theme Functionality Testing
 
@@ -9,7 +9,7 @@ This document covers testing procedures for the Omarchy Chromium theme patches a
 After applying the theme switcher patch, verify the command-line theme handling works correctly:
 
 ```bash
-cd ~/omarchy-chromium-src/src
+cd ~/sigmaos-chromium-src/src
 
 # Build test target if not already built
 autoninja -C out/Release chrome/browser/themes:unit_tests
@@ -67,7 +67,7 @@ After building, test the actual command-line functionality:
 
 ```bash
 # Build Chromium first
-cd ~/omarchy-chromium-src/src
+cd ~/sigmaos-chromium-src/src
 autoninja -C out/Release chrome
 
 # Test all GM3-compliant switches
@@ -103,7 +103,7 @@ out/Release/chrome --no-startup-window --set-default-theme &
 ### Test Build Configuration
 
 ```bash
-cd ~/omarchy-chromium-src/src
+cd ~/sigmaos-chromium-src/src
 
 # Test args.gn configuration
 gn check out/Release
@@ -119,7 +119,7 @@ autoninja -C out/Release chrome/browser/ui:ui
 ### Test Patch Application
 
 ```bash
-cd ~/omarchy-chromium-src/src
+cd ~/sigmaos-chromium-src/src
 
 # Check if patches applied correctly
 git status --porcelain | head -10
@@ -136,23 +136,23 @@ autoninja -C out/Release chrome 2>&1 | grep -i theme | head -5
 ### Full Build Test
 
 ```bash
-cd ~/omarchy-chromium
+cd ~/sigmaos-chromium
 
 # Test complete build process
 makepkg -s --noconfirm
 
 # Verify package contents
-tar -tf omarchy-chromium-*.pkg.tar.zst | grep -E "(chromium|chrome)" | head -5
+tar -tf sigmaos-chromium-*.pkg.tar.zst | grep -E "(chromium|chrome)" | head -5
 
 # Test package installation (in clean environment)
-sudo pacman -U omarchy-chromium-*.pkg.tar.zst --noconfirm
+sudo pacman -U sigmaos-chromium-*.pkg.tar.zst --noconfirm
 ```
 
 ### AUR Package Testing
 
 ```bash
 # Test AUR package creation
-cd ~/BUILD_LAB/omarchy-chromium-bin
+cd ~/BUILD_LAB/sigmaos-chromium-bin
 
 # Verify PKGBUILD syntax
 namcap PKGBUILD
@@ -169,7 +169,7 @@ makepkg -si --noconfirm
 ### GitHub Release Test
 
 ```bash
-cd ~/omarchy-chromium
+cd ~/sigmaos-chromium
 
 # Test quick release (no build)
 SKIP_BUILD=1 ./do_update.sh
@@ -185,7 +185,7 @@ gh release download "$LATEST_TAG" --pattern "*.pkg.tar.zst"
 ### Automation Script Testing
 
 ```bash
-cd ~/omarchy-chromium
+cd ~/sigmaos-chromium
 
 # Test upstream checking
 ./check_upstream.sh
@@ -203,7 +203,7 @@ echo "Exit code: $?"
 ### Debug Build Testing
 
 ```bash
-cd ~/omarchy-chromium-src/src
+cd ~/sigmaos-chromium-src/src
 
 # Create debug build configuration
 mkdir -p out/Debug
@@ -224,7 +224,7 @@ tools/autotest.py -C out/Debug --gtest_repeat=1 chrome/browser/themes/theme_comm
 ### Memory Testing
 
 ```bash
-cd ~/omarchy-chromium-src/src
+cd ~/sigmaos-chromium-src/src
 
 # Test for memory leaks (requires debug build)
 valgrind --tool=memcheck --leak-check=full out/Debug/chrome --no-startup-window --set-default-theme --headless --disable-gpu --no-sandbox
@@ -264,7 +264,7 @@ Use this checklist for comprehensive testing:
 ### Test Compilation Fails
 ```bash
 # Clean and rebuild test targets
-cd ~/omarchy-chromium-src/src
+cd ~/sigmaos-chromium-src/src
 rm -rf out/Release/obj/chrome/browser/themes
 autoninja -C out/Release chrome/browser/themes:unit_tests
 ```
@@ -278,7 +278,7 @@ tools/autotest.py -C out/Release --gtest_repeat=1 --gtest_break_on_failure chrom
 ### Theme Switches Don't Work
 ```bash
 # Check if patch applied correctly
-cd ~/omarchy-chromium-src/src
+cd ~/sigmaos-chromium-src/src
 git log --oneline -n 5 | grep -i theme
 git diff HEAD~1 | grep -A5 -B5 "set-user-color"
 ```

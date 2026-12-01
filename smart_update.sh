@@ -26,7 +26,7 @@ send_failure_notification() {
 # Trap errors and send notifications
 trap 'send_failure_notification "Script failed at line $LINENO" "unknown"' ERR
 
-echo "=== Omarchy Chromium Smart Update ==="
+echo "=== SigmaOS Chromium Smart Update ==="
 echo "This script only builds and releases when upstream Chromium has changes"
 echo ""
 
@@ -59,7 +59,7 @@ if ./check_upstream.sh; then
     echo "Step 2: Upstream changes detected, proceeding with update..."
     echo "========================================================"
 
-    rm -vfr ~/omarchy-chromium-src/src/out/*
+    rm -vfr ~/sigmaos-chromium-src/src/out/*
 
     # Update to latest upstream version
     echo ""
