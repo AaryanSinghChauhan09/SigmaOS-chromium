@@ -7,7 +7,7 @@ set -euo pipefail
 
 # Configuration
 CHROMIUM_API_URL="https://chromiumdash.appspot.com/fetch_releases?channel=Stable&platform=Linux&num=1"
-GITHUB_REPO="omacom-io/sigmaos-chromium"
+GITHUB_REPO="AaryanSinghChauhan09-io/sigmaos-chromium"
 
 echo "=== Checking for upstream Chromium updates ==="
 

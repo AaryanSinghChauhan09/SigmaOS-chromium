@@ -5,7 +5,7 @@ set -euo pipefail
 # Configuration
 CURRENT_DIR="$(pwd)"
 AUR_DIR="$HOME/BUILD_LAB/sigmaos-chromium-bin"
-GITHUB_REPO="omacom-io/sigmaos-chromium"
+GITHUB_REPO="AaryanSinghChauhan09-io/sigmaos-chromium"
 
 echo "=== SigmaOS Chromium Automated Update & Release Script ==="
 

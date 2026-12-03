@@ -7,7 +7,7 @@ set -euo pipefail
 # Configuration
 CURRENT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CHROMIUM_SRC="$HOME/sigmaos-chromium-src/src"
-GITHUB_REPO="omacom-io/sigmaos-chromium"
+GITHUB_REPO="AaryanSinghChauhan09-io/sigmaos-chromium"
 
 # Build environment
 export PATH=~/depot_tools/:$PATH
