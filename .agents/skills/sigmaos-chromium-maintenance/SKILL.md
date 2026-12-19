@@ -1,6 +1,6 @@
 ---
 name: sigmaos-chromium-maintenance
-description: Maintain SigmaOS-chromium (system): Chromium browser profile and policy management for SigmaOS
+description: "Maintain SigmaOS-chromium (system): Chromium browser profile and policy management for SigmaOS"
 ---
 
 # SigmaOS-chromium Maintenance & Parity Skill
