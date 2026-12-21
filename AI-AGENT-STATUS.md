@@ -8,10 +8,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-chromium
 - **Description:** Chromium browser profile and policy management for SigmaOS
-- **Implementation:** Rust crate — 2 source file(s), ~280 LOC
+- **Implementation:** Rust — 2 source file(s), ~280 LOC + 11 shell script(s), ~1923 LOC
 - **Language:** rust · **Maturity:** unknown
 - **Tests:** no `tests/` dir · **CI workflows:** 1
-- **Last commit:** docs(readme): regenerate with extracted CLI usage (2026-12-21)
+- **Last commit:** docs(skill): fill maintenance status fields from STATUS.md (2026-12-21)
 - **Working tree:** clean
 
 ## Connection status
