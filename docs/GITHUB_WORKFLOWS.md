@@ -1,5 +1,14 @@
 # 🤖 GitHub Actions Automation
 
+> **SigmaOS status note (2026-12-21):** this document describes the
+> upstream `omacom/omarchy-chromium` workflow layout this repo was forked
+> from. SigmaOS-chromium currently ships only `.github/workflows/ci.yml`
+> plus the `nightly_build_v2.sh` / `do_update.sh` / `setup-builder.sh`
+> scripts — the four workflows below (`nightly-build.yml`,
+> `manual-build.yml`, `test-theme-patch.yml`, `quick-release.yml`) are
+> **not present in this repository** and are kept for reference until the
+> automation is ported.
+
 **Automated builds using self-hosted GitHub runner (recommended approach):**
 
 ## 🌙 Nightly Builds
