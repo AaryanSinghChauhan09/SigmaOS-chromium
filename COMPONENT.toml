@@ -3,3 +3,6 @@ name = "SigmaOS-chromium"
 version = "0.1.0"
 category = "browser"
 description = "Chromium browser profile and policy management for SigmaOS"
+
+[maturity]
+status = "implemented"
