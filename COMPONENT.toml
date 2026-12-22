@@ -3,6 +3,7 @@ name = "SigmaOS-chromium"
 version = "0.1.0"
 category = "browser"
 description = "Chromium browser profile and policy management for SigmaOS"
+license = "0BSD"
 
 [maturity]
 status = "implemented"

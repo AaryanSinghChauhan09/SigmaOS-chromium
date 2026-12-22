@@ -1,6 +1,6 @@
 # SigmaOS-chromium — Status, Connections & AI Agent Development Rules
 
-> **Last Inspected:** 2026-12-08 | **Component ID:** `sigmaos-chromium` | **License:** `GPL-3.0-or-later`
+> **Last Inspected:** 2026-12-08 | **Component ID:** `sigmaos-chromium` | **License:** `0BSD`
 
 ## 1. Current Working Status
 
@@ -37,7 +37,7 @@
   - Enforce `#![forbid(unsafe_code)]` in crate root (`src/lib.rs` / `src/main.rs`).
   - Run `cargo fmt --all -- --check`, `cargo clippy --all-targets --all-features -- -D warnings`, `cargo build`, and `cargo test`.
 - **Testing Standard (AAA + FIRST):** Write Fast, Isolated, Repeatable, Self-Validating, Timely tests using Arrange-Act-Assert, including deterministic failure-path tests.
-- **Security & Git Hygiene:** Single `main` branch (feature branches only for tested work, merged after tests pass). Never commit secrets/keys/tokens; use env vars or SigmaOS secret manager. Maintain `GPL-3.0-or-later` licensing and SOLID/DRY/KISS/YAGNI principles.
+- **Security & Git Hygiene:** Single `main` branch (feature branches only for tested work, merged after tests pass). Never commit secrets/keys/tokens; use env vars or SigmaOS secret manager. Maintain `0BSD` licensing and SOLID/DRY/KISS/YAGNI principles.
 - **Registry Sync:** Keep `COMPONENT.toml` truthful and run `make verify` in `SigmaOS` when changing `[contract]` `provides` or `depends_on`.
 
 ### 3.2 Domain-Specific Rules (Web Suite, Browser, HTTP/RPC & App Environments)
