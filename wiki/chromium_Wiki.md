@@ -8,7 +8,7 @@ SigmaOS-chromium is a SigmaOS component. **Category:** browser
 
 **Provides:** (none declared)
 
-**Depends on:** (none)
+**Depends on:** `SigmaOS-system`
 
 **License:** GPL-3.0-or-later · **Maturity:** Implemented
 

@@ -5,5 +5,9 @@ category = "browser"
 description = "Chromium browser profile and policy management for SigmaOS"
 license = "0BSD"
 
+[contract]
+provides = []
+depends_on = ["SigmaOS-system"]
+
 [maturity]
 status = "implemented"
