@@ -11,8 +11,8 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Rust — 2 source file(s), ~280 LOC + 11 shell script(s), ~1923 LOC
 - **Language:** rust · **Maturity:** implemented
 - **Tests:** no `tests/` dir · **CI workflows:** 1
-- **Last commit:** fix: Cargo.toml license 0BSD to match LICENSE (2026-12-22)
-- **Working tree:** 2 uncommitted change(s)
+- **Last commit:** docs: sync component contract and agent status (2026-12-22)
+- **Working tree:** clean
 
 ## Connection status
 
