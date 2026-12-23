@@ -3,6 +3,7 @@ name = "sigmaos_chromium"
 version = "0.1.0"
 edition = "2021"
 license = "0BSD"
+repository = "https://github.com/AaryanSinghChauhan09/SigmaOS-chromium"
 description = "Chromium browser profile and policy management for SigmaOS"
 
 [[bin]]
