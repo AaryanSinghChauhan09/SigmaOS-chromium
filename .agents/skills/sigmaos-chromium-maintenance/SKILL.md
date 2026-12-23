@@ -21,7 +21,7 @@ Use this skill whenever modifying `SigmaOS-chromium` code, tests, manifests, or 
 | **License** | GPL-3.0-or-later |
 | **Tier** | Not declared in COMPONENT.toml |
 | **Provides** | None declared |
-| **Depends on** | None declared |
+| **Depends on** | "SigmaOS-system" |
 
 ## 2. Current Status
 
